@@ -1,0 +1,647 @@
+H<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Vale Regalo Navidad 2026 — Escape Room Valencia</title>
+  <style>
+    /* Reset base y modelo de caja predecible */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --emerald-dark: #09241b;
+      --emerald-mid: #133c2e;
+      --front-top: #16543f;
+      --front-bottom: #0d3b2c;
+      --gold: #d9b24c;
+      --gold-bright: #ffe89e;
+      --gold-soft: rgba(217, 178, 76, 0.42);
+      --cream: #fdf9f0;
+      --cream-card: #f5ecd8;
+      --ink: #0c3326;
+      --ink-muted: #35584c;
+      --crimson: #8f2424;
+      --radius: 22px;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(217, 178, 76, 0.16), transparent 46%),
+        radial-gradient(circle at 50% 0%, var(--emerald-mid) 0%, var(--emerald-dark) 68%, #04130e 100%);
+      color: var(--cream);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Contenedor centrado con márgenes equilibrados en móvil y escritorio */
+    .viewport {
+      min-height: 100dvh;
+      width: 100%;
+      padding: 22px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 720px) {
+      .viewport {
+        padding: 36px;
+      }
+    }
+
+    /* Nieve y destellos navideños CSS puros */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2.2px 2.2px at 12% 18%, rgba(255, 244, 204, 0.72), transparent),
+        radial-gradient(2.8px 2.8px at 28% 72%, rgba(217, 178, 76, 0.58), transparent),
+        radial-gradient(2px 2px at 54% 26%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(2.4px 2.4px at 76% 64%, rgba(255, 244, 204, 0.68), transparent),
+        radial-gradient(1.8px 1.8px at 88% 34%, rgba(217, 178, 76, 0.52), transparent),
+        radial-gradient(2.2px 2.2px at 42% 88%, rgba(255, 255, 255, 0.45), transparent);
+      background-size: 250px 250px;
+      animation: snowDrift 18s linear infinite;
+    }
+
+    @keyframes snowDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 110px 500px; }
+    }
+
+    /* Escena 3D: vertical en móvil (360px-430px), apaisada en escritorio */
+    .scene {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      min-height: 540px;
+      margin: 0 auto;
+      perspective: 1500px;
+      -webkit-perspective: 1500px;
+    }
+
+    @media (min-width: 720px) {
+      .scene {
+        max-width: 780px;
+        min-height: 460px;
+      }
+    }
+
+    /* Tarjeta giratoria 3D */
+    .card {
+      position: relative;
+      width: 100%;
+      min-height: inherit;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transform: rotateY(0deg);
+      -webkit-transform: rotateY(0deg);
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-transition: -webkit-transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snow-layer {
+        animation: none;
+      }
+      .card {
+        transition: none;
+        -webkit-transition: none;
+      }
+    }
+
+    .card.is-flipped {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    .card:focus-visible {
+      box-shadow: 0 0 0 3px var(--gold);
+      border-radius: var(--radius);
+    }
+
+    /* Caras delantera y trasera */
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.58);
+    }
+
+    /* Cara frontal: verde esmeralda festivo con doble borde dorado */
+    .face--front {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(255, 232, 158, 0.16), transparent 58%),
+        linear-gradient(155deg, var(--front-top) 0%, var(--front-bottom) 100%);
+      border: 2px solid var(--gold);
+      padding: 18px;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      z-index: 2;
+    }
+
+    @media (min-width: 720px) {
+      .face--front {
+        padding: 28px;
+      }
+    }
+
+    .front-frame {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 100%;
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 30px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: inset 0 0 0 5px rgba(9, 36, 27, 0.45), inset 0 0 0 6px rgba(217, 178, 76, 0.25);
+    }
+
+    @media (min-width: 720px) {
+      .front-frame {
+        padding: 34px 40px 28px;
+      }
+    }
+
+    /* Ramas de pino y acebo en esquinas */
+    .corner-holly {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    .corner-holly--tl { top: 6px; left: 6px; }
+    .corner-holly--tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .corner-holly--bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .corner-holly--br { bottom: 6px; right: 6px; transform: scale(-1); }
+
+    .front-header {
+      position: relative;
+      z-index: 1;
+      padding-top: 8px;
+    }
+
+    .front-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.05rem, 7.8vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: 0.07em;
+      color: var(--gold-bright);
+      margin: 0 0 6px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.48);
+    }
+
+    .front-year {
+      font-size: 0.98rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .ornament-divider {
+      width: 150px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-bright), var(--gold), transparent);
+      margin: 10px auto 0;
+      border-radius: 999px;
+    }
+
+    /* Centro con iconos de cerradura y lupa + insignia Escape Room */
+    .front-center {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .clue-icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .front-badge {
+      padding: 13px 26px;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, rgba(22, 84, 63, 0.92), rgba(7, 31, 23, 0.95));
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32), inset 0 0 18px rgba(255, 232, 158, 0.16);
+    }
+
+    .front-badge-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 5.8vw, 1.95rem);
+      color: var(--gold-bright);
+      margin: 0;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    .front-footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .front-meta {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #f3f6f1;
+      line-height: 1.4;
+    }
+
+    .front-budget {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.03em;
+    }
+
+    .flip-btn {
+      margin-top: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(217, 178, 76, 0.18);
+      color: var(--gold-bright);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .flip-btn:hover,
+    .flip-btn:focus-visible {
+      background: rgba(217, 178, 76, 0.32);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    /* Cara trasera: crema cálido con doble borde esmeralda y dorado */
+    .face--back {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+      background: linear-gradient(165deg, var(--cream) 0%, var(--cream-card) 100%);
+      color: var(--ink);
+      border: 2px solid var(--gold);
+      padding: 18px;
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+    }
+
+    @media (min-width: 720px) {
+      .face--back {
+        padding: 28px;
+      }
+    }
+
+    .back-frame {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 100%;
+      border: 1.5px solid rgba(19, 60, 46, 0.45);
+      border-radius: 16px;
+      padding: 30px 18px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: inset 0 0 0 5px rgba(217, 178, 76, 0.28);
+    }
+
+    @media (min-width: 720px) {
+      .back-frame {
+        padding: 34px 38px 30px;
+      }
+    }
+
+    .back-header {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(19, 60, 46, 0.22);
+    }
+
+    .back-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.02rem, 3.9vw, 1.38rem);
+      letter-spacing: 0.08em;
+      color: var(--emerald-mid);
+      font-weight: 700;
+    }
+
+    /* Lista limpia y legible de 8 opciones sin checkboxes ni precios */
+    .options-list {
+      position: relative;
+      z-index: 1;
+      list-style: none;
+      width: 100%;
+      max-width: 660px;
+      margin: 18px auto;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      flex: 1;
+      align-content: center;
+    }
+
+    @media (min-width: 720px) {
+      .options-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 16px;
+      }
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255, 252, 245, 0.88);
+      border: 1px solid rgba(19, 60, 46, 0.2);
+      box-shadow: 0 2px 6px rgba(12, 51, 38, 0.06);
+    }
+
+    .option-index {
+      flex: 0 0 auto;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    .option-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .back-footer {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      text-align: center;
+      padding-top: 10px;
+      border-top: 1px solid rgba(19, 60, 46, 0.16);
+    }
+
+    .back-hint {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"></div>
+
+  <main class="viewport">
+    <div class="scene">
+      <div
+        class="card"
+        id="voucherCard"
+        role="button"
+        tabindex="0"
+        aria-pressed="false"
+        aria-label="Vale regalo de Navidad. Pulsa para girar"
+      >
+        <!-- CARA DELANTERA -->
+        <section class="face face--front" aria-label="Anverso del vale">
+          <div class="front-frame">
+            <!-- Adornos SVG de pino y acebo en esquinas -->
+            <svg class="corner-holly corner-holly--tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M6 56C14 34 30 18 54 10" stroke="#d9b24c" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M18 36C12 24 20 12 32 16C26 26 24 32 18 36Z" fill="#1f7a5b" stroke="#d9b24c" stroke-width="1.3"/>
+              <path d="M26 28C34 18 46 20 46 32C36 30 31 30 26 28Z" fill="#1f7a5b" stroke="#d9b24c" stroke-width="1.3"/>
+              <circle cx="24" cy="36" r="3.6" fill="#b8292f"/>
+              <circle cx="30" cy="39" r="3.2" fill="#d94148"/>
+              <circle cx="21" cy="41" r="3" fill="#8f2424"/>
+            </svg>
+            <svg class="corner-holly corner-holly--tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M6 56C14 34 30 18 54 10" stroke="#d9b24c" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M18 36C12 24 20 12 32 16C26 26 24 32 18 36Z" fill="#1f7a5b" stroke="#d9b24c" stroke-width="1.3"/>
+              <path d="M26 28C34 18 46 20 46 32C36 30 31 30 26 28Z" fill="#1f7a5b" stroke="#d9b24c" stroke-width="1.3"/>
+              <circle cx="24" cy="36" r="3.6" fill="#b8292f"/>
+              <circle cx="30" cy="39" r="3.2" fill="#d94148"/>
+              <circle cx="21" cy="41" r="3" fill="#8f2424"/>
+            </svg>
+            <svg class="corner-holly corner-holly--bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M6 56C14 34 30 18 54 10" stroke="#d9b24c" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M18 36C12 24 20 12 32 16C26 26 24 32 18 36Z" fill="#1f7a5b" stroke="#d9b24c" stroke-width="1.3"/>
+              <path d="M26 28C34 18 46 20 46 32C36 30 31 30 26 28Z" fill="#1f7a5b" stroke="#d9b24c" stroke-width="1.3"/>
+              <circle cx="24" cy="36" r="3.6" fill="#b8292f"/>
+              <circle cx="30" cy="39" r="3.2" fill="#d94148"/>
+              <circle cx="21" cy="41" r="3" fill="#8f2424"/>
+            </svg>
+            <svg class="corner-holly corner-holly--br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M6 56C14 34 30 18 54 10" stroke="#d9b24c" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M18 36C12 24 20 12 32 16C26 26 24 32 18 36Z" fill="#1f7a5b" stroke="#d9b24c" stroke-width="1.3"/>
+              <path d="M26 28C34 18 46 20 46 32C36 30 31 30 26 28Z" fill="#1f7a5b" stroke="#d9b24c" stroke-width="1.3"/>
+              <circle cx="24" cy="36" r="3.6" fill="#b8292f"/>
+              <circle cx="30" cy="39" r="3.2" fill="#d94148"/>
+              <circle cx="21" cy="41" r="3" fill="#8f2424"/>
+            </svg>
+
+            <div class="front-header">
+              <h1 class="front-title">VALE REGALO</h1>
+              <p class="front-year">NAVIDAD 2026</p>
+              <div class="ornament-divider" aria-hidden="true"></div>
+            </div>
+
+            <div class="front-center">
+              <div class="clue-icons" aria-hidden="true">
+                <!-- Icono de cerradura dorada -->
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                  <rect x="6" y="15" width="24" height="17" rx="4" fill="#2b210b" stroke="#ffe89e" stroke-width="1.8"/>
+                  <path d="M12 15V11C12 7.686 14.686 5 18 5C21.314 5 24 7.686 24 11V15" stroke="#d9b24c" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="18" cy="22" r="2.3" fill="#ffe89e"/>
+                  <path d="M18 24.3V28" stroke="#ffe89e" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+
+                <div class="front-badge">
+                  <p class="front-badge-text">Escape Room</p>
+                </div>
+
+                <!-- Icono de lupa dorada -->
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                  <circle cx="16" cy="16" r="8.5" fill="rgba(255, 232, 158, 0.14)" stroke="#ffe89e" stroke-width="2.2"/>
+                  <path d="M22.2 22.2L30 30" stroke="#d9b24c" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M12 13.5C13 11.7 14.8 10.8 16.8 11" stroke="#fff6da" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="front-footer">
+              <p class="front-meta">Válido para 2 personas en Valencia</p>
+              <p class="front-budget">35 € – 40 € (2 personas)</p>
+              <button type="button" class="flip-btn" id="flipFrontBtn">Girar vale</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARA TRASERA -->
+        <section class="face face--back" aria-label="Reverso del vale con opciones">
+          <div class="back-frame">
+            <!-- Adornos SVG de pino y acebo en esquinas -->
+            <svg class="corner-holly corner-holly--tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M6 56C14 34 30 18 54 10" stroke="#133c2e" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 36C12 24 20 12 32 16C26 26 24 32 18 36Z" fill="#16543f" stroke="#d9b24c" stroke-width="1.2"/>
+              <path d="M26 28C34 18 46 20 46 32C36 30 31 30 26 28Z" fill="#16543f" stroke="#d9b24c" stroke-width="1.2"/>
+              <circle cx="24" cy="36" r="3.4" fill="#a8242a"/>
+              <circle cx="30" cy="39" r="3" fill="#c9383f"/>
+            </svg>
+            <svg class="corner-holly corner-holly--tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M6 56C14 34 30 18 54 10" stroke="#133c2e" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 36C12 24 20 12 32 16C26 26 24 32 18 36Z" fill="#16543f" stroke="#d9b24c" stroke-width="1.2"/>
+              <path d="M26 28C34 18 46 20 46 32C36 30 31 30 26 28Z" fill="#16543f" stroke="#d9b24c" stroke-width="1.2"/>
+              <circle cx="24" cy="36" r="3.4" fill="#a8242a"/>
+              <circle cx="30" cy="39" r="3" fill="#c9383f"/>
+            </svg>
+            <svg class="corner-holly corner-holly--bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M6 56C14 34 30 18 54 10" stroke="#133c2e" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 36C12 24 20 12 32 16C26 26 24 32 18 36Z" fill="#16543f" stroke="#d9b24c" stroke-width="1.2"/>
+              <path d="M26 28C34 18 46 20 46 32C36 30 31 30 26 28Z" fill="#16543f" stroke="#d9b24c" stroke-width="1.2"/>
+              <circle cx="24" cy="36" r="3.4" fill="#a8242a"/>
+              <circle cx="30" cy="39" r="3" fill="#c9383f"/>
+            </svg>
+            <svg class="corner-holly corner-holly--br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M6 56C14 34 30 18 54 10" stroke="#133c2e" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 36C12 24 20 12 32 16C26 26 24 32 18 36Z" fill="#16543f" stroke="#d9b24c" stroke-width="1.2"/>
+              <path d="M26 28C34 18 46 20 46 32C36 30 31 30 26 28Z" fill="#16543f" stroke="#d9b24c" stroke-width="1.2"/>
+              <circle cx="24" cy="36" r="3.4" fill="#a8242a"/>
+              <circle cx="30" cy="39" r="3" fill="#c9383f"/>
+            </svg>
+
+            <header class="back-header">
+              <h2 class="back-title">ELIGE TU AVENTURA EN VALENCIA</h2>
+            </header>
+
+            <ol class="options-list">
+              <li class="option-item">
+                <span class="option-index">1.</span>
+                <span class="option-text">Moment Escape</span>
+              </li>
+              <li class="option-item">
+                <span class="option-index">2.</span>
+                <span class="option-text">Enigma Experience Valencia</span>
+              </li>
+              <li class="option-item">
+                <span class="option-index">3.</span>
+                <span class="option-text">Tactic Valencia</span>
+              </li>
+              <li class="option-item">
+                <span class="option-index">4.</span>
+                <span class="option-text">Black Rose Escape Room</span>
+              </li>
+              <li class="option-item">
+                <span class="option-index">5.</span>
+                <span class="option-text">Escape Room Genius</span>
+              </li>
+              <li class="option-item">
+                <span class="option-index">6.</span>
+                <span class="option-text">The Exit Valencia</span>
+              </li>
+              <li class="option-item">
+                <span class="option-index">7.</span>
+                <span class="option-text">Escape room por las calles de Valencia</span>
+              </li>
+              <li class="option-item">
+                <span class="option-index">8.</span>
+                <span class="option-text">Hall Escape Expedición Zero</span>
+              </li>
+            </ol>
+
+            <footer class="back-footer">
+              <p class="back-hint">Toca la carta para volver al anverso</p>
+            </footer>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const card = document.getElementById('voucherCard');
+      const flipFrontBtn = document.getElementById('flipFrontBtn');
+      let isFlipped = false;
+
+      // Actualiza el estado visual y accesible del giro 3D
+      function setFlipped(nextState) {
+        isFlipped = Boolean(nextState);
+        card.classList.toggle('is-flipped', isFlipped);
+        card.setAttribute('aria-pressed', String(isFlipped));
+      }
+
+      // Girar o volver al anverso al pulsar/tocar la carta
+      card.addEventListener('click', function () {
+        setFlipped(!isFlipped);
+      });
+
+      // Botón "Girar vale" en la cara frontal
+      flipFrontBtn.addEventListener('click', function (event) {
+        event.stopPropagation();
+        setFlipped(true);
+      });
+
+      // Soporte de teclado (Enter y Espacio)
+      card.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          setFlipped(!isFlipped);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
